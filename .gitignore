@@ -1,0 +1,26 @@
+# Visual Studio / .NET
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.dll
+*.exe
+*.pdb
+artifacts/
+
+# Local private data, cached snapshots and credentials
+.env
+.env.*
+oauth.bin
+*.tmp
+settings.json
+day-*.json
+StructuredPlan*.json
+*.pfx
+*.pem
+*.key
+
+# Generated outputs
+*.zip
+Preview.png

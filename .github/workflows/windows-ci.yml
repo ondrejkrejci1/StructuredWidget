@@ -1,0 +1,23 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build StructuredWidget.csproj -c Release
+      - name: Offline self-test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath '.\bin\Release\net8.0-windows\StructuredWidget.exe' -ArgumentList '--self-test' -PassThru -Wait
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
